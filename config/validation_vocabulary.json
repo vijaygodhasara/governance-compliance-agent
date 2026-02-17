@@ -1,0 +1,55 @@
+{
+  "semantic_types": [
+    "integer",
+    "number", 
+    "string",
+    "boolean",
+    "email",
+    "phone",
+    "date",
+    "currency",
+    "id",
+    "url",
+    "percentage",
+    "count",
+    "name",
+    "address",
+    "timestamp",
+    "amount",
+    "code",
+    "array",
+    "object"
+  ],
+  "constraint_types": [
+    "required",
+    "positive", 
+    "non_negative",
+    "email_format",
+    "phone_format",
+    "date_format",
+    "min_length",
+    "max_length",
+    "numeric_range",
+    "enum_values",
+    "unique",
+    "not_empty"
+  ],
+  "confidence_thresholds": {
+    "high": 0.8,
+    "medium": 0.6,
+    "low": 0.4,
+    "reject": 0.0
+  },
+  "inference_strategies": {
+    "high_confidence": "use_llm_inference",
+    "medium_confidence": "use_llm_with_validation",
+    "low_confidence": "use_heuristic_fallback",
+    "no_confidence": "use_observed_types_only"
+  },
+  "domain_mappings": {
+    "customer": ["email", "phone", "name", "address"],
+    "financial": ["currency", "number", "percentage"],
+    "system": ["id", "timestamp", "count"],
+    "invoice": ["currency", "number", "date", "id"]
+  }
+}

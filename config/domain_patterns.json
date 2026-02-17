@@ -1,0 +1,383 @@
+{
+  "finance": {
+    "description": "Financial transactions, accounts, payments, currencies",
+    "field_patterns": [
+      "amount", "balance", "currency", "account", "transaction", "payment", 
+      "invoice", "tax", "fee", "interest", "credit", "debit", "bank", 
+      "routing", "swift", "iban", "card", "cvv", "expiry"
+    ],
+    "type_patterns": ["number", "currency"],
+    "pattern_weights": {
+      "amount": 3,
+      "balance": 3,
+      "currency": 3,
+      "account": 2,
+      "transaction": 2,
+      "payment": 2,
+      "invoice": 2,
+      "tax": 1,
+      "fee": 1,
+      "interest": 1,
+      "credit": 1,
+      "debit": 1,
+      "bank": 1,
+      "routing": 2,
+      "swift": 2,
+      "iban": 2,
+      "card": 1,
+      "cvv": 1,
+      "expiry": 1
+    },
+    "type_weights": {
+      "number": 1,
+      "currency": 2
+    },
+    "semantic_guidance": {
+      "amount": "currency",
+      "balance": "currency", 
+      "account": "account_number",
+      "transaction": "transaction_id",
+      "payment": "payment_method",
+      "currency": "currency_code"
+    },
+    "validation_constraints": {
+      "amount": ["positive", "currency_format"],
+      "balance": ["non_negative", "currency_format"],
+      "account": ["required", "account_format"],
+      "currency": ["required", "iso_currency"]
+    }
+  },
+  
+  "healthcare": {
+    "description": "Patient data, medical records, treatments, diagnoses",
+    "field_patterns": [
+      "patient", "medical", "diagnosis", "treatment", "medication", "doctor",
+      "physician", "nurse", "hospital", "clinic", "appointment", "visit",
+      "symptom", "allergy", "condition", "prescription", "dosage", "mrn",
+      "npi", "icd", "cpt", "insurance", "provider"
+    ],
+    "type_patterns": ["date", "text"],
+    "pattern_weights": {
+      "patient": 3,
+      "medical": 2,
+      "diagnosis": 3,
+      "treatment": 2,
+      "medication": 2,
+      "doctor": 2,
+      "physician": 2,
+      "nurse": 1,
+      "hospital": 1,
+      "clinic": 1,
+      "appointment": 2,
+      "visit": 1,
+      "symptom": 1,
+      "allergy": 1,
+      "condition": 1,
+      "prescription": 2,
+      "dosage": 1,
+      "mrn": 3,
+      "npi": 2,
+      "icd": 2,
+      "cpt": 2,
+      "insurance": 1,
+      "provider": 1
+    },
+    "type_weights": {
+      "date": 1,
+      "text": 0.5
+    },
+    "semantic_guidance": {
+      "patient": "patient_id",
+      "mrn": "medical_record_number",
+      "diagnosis": "medical_code",
+      "medication": "medication_name",
+      "dosage": "dosage_amount",
+      "appointment": "datetime"
+    },
+    "validation_constraints": {
+      "patient": ["required", "patient_id_format"],
+      "mrn": ["required", "unique"],
+      "diagnosis": ["required", "icd_format"],
+      "medication": ["required"],
+      "dosage": ["positive", "dosage_format"]
+    }
+  },
+  
+  "hr": {
+    "description": "Employee data, payroll, benefits, performance reviews",
+    "field_patterns": [
+      "employee", "staff", "worker", "salary", "wage", "payroll", "benefit",
+      "vacation", "sick", "pto", "department", "position", "title", "role",
+      "manager", "supervisor", "hire", "start", "end", "termination",
+      "performance", "review", "rating", "bonus", "commission"
+    ],
+    "type_patterns": ["date", "number"],
+    "pattern_weights": {
+      "employee": 3,
+      "staff": 2,
+      "worker": 2,
+      "salary": 3,
+      "wage": 3,
+      "payroll": 2,
+      "benefit": 1,
+      "vacation": 1,
+      "sick": 1,
+      "pto": 1,
+      "department": 2,
+      "position": 2,
+      "title": 2,
+      "role": 2,
+      "manager": 1,
+      "supervisor": 1,
+      "hire": 2,
+      "start": 1,
+      "end": 1,
+      "termination": 1,
+      "performance": 2,
+      "review": 1,
+      "rating": 1,
+      "bonus": 2,
+      "commission": 2
+    },
+    "type_weights": {
+      "date": 1,
+      "number": 1
+    },
+    "semantic_guidance": {
+      "employee": "employee_id",
+      "salary": "currency",
+      "wage": "currency",
+      "hire": "date",
+      "start": "date",
+      "department": "department_code",
+      "performance": "rating_score"
+    },
+    "validation_constraints": {
+      "employee": ["required", "unique"],
+      "salary": ["positive", "currency_format"],
+      "wage": ["positive", "currency_format"],
+      "hire": ["required", "past_date"],
+      "department": ["required"]
+    }
+  },
+  
+  "ecommerce": {
+    "description": "Products, orders, customers, inventory, shipping",
+    "field_patterns": [
+      "product", "item", "sku", "price", "cost", "order", "customer",
+      "cart", "checkout", "shipping", "delivery", "inventory", "stock",
+      "quantity", "category", "brand", "vendor", "supplier", "warehouse",
+      "discount", "coupon", "promo", "tax", "total", "subtotal"
+    ],
+    "type_patterns": ["number", "text"],
+    "pattern_weights": {
+      "product": 3,
+      "item": 2,
+      "sku": 3,
+      "price": 3,
+      "cost": 2,
+      "order": 3,
+      "customer": 2,
+      "cart": 2,
+      "checkout": 1,
+      "shipping": 2,
+      "delivery": 1,
+      "inventory": 2,
+      "stock": 2,
+      "quantity": 2,
+      "category": 1,
+      "brand": 1,
+      "vendor": 1,
+      "supplier": 1,
+      "warehouse": 1,
+      "discount": 1,
+      "coupon": 1,
+      "promo": 1,
+      "tax": 1,
+      "total": 2,
+      "subtotal": 1
+    },
+    "type_weights": {
+      "number": 1,
+      "text": 0.5
+    },
+    "semantic_guidance": {
+      "product": "product_id",
+      "sku": "product_sku",
+      "price": "currency",
+      "order": "order_id",
+      "customer": "customer_id",
+      "quantity": "integer",
+      "category": "category_name"
+    },
+    "validation_constraints": {
+      "product": ["required"],
+      "sku": ["required", "unique"],
+      "price": ["positive", "currency_format"],
+      "order": ["required", "unique"],
+      "quantity": ["positive", "integer"]
+    }
+  },
+  
+  "education": {
+    "description": "Students, courses, grades, enrollment, schedules",
+    "field_patterns": [
+      "student", "course", "class", "grade", "score", "gpa", "credit",
+      "semester", "term", "enrollment", "schedule", "teacher", "instructor",
+      "professor", "subject", "major", "degree", "transcript", "assignment",
+      "exam", "quiz", "homework", "attendance"
+    ],
+    "type_patterns": ["number", "date"],
+    "pattern_weights": {
+      "student": 3,
+      "course": 3,
+      "class": 2,
+      "grade": 3,
+      "score": 2,
+      "gpa": 3,
+      "credit": 2,
+      "semester": 2,
+      "term": 2,
+      "enrollment": 2,
+      "schedule": 1,
+      "teacher": 1,
+      "instructor": 1,
+      "professor": 1,
+      "subject": 2,
+      "major": 2,
+      "degree": 2,
+      "transcript": 1,
+      "assignment": 1,
+      "exam": 1,
+      "quiz": 1,
+      "homework": 1,
+      "attendance": 1
+    },
+    "type_weights": {
+      "number": 1,
+      "date": 1
+    },
+    "semantic_guidance": {
+      "student": "student_id",
+      "course": "course_code",
+      "grade": "grade_value",
+      "gpa": "gpa_score",
+      "credit": "credit_hours",
+      "semester": "semester_code"
+    },
+    "validation_constraints": {
+      "student": ["required", "unique"],
+      "course": ["required"],
+      "grade": ["required", "grade_format"],
+      "gpa": ["non_negative", "max_4_0"],
+      "credit": ["positive", "integer"]
+    }
+  },
+  
+  "crm": {
+    "description": "Customers, leads, contacts, sales, marketing campaigns",
+    "field_patterns": [
+      "customer", "client", "contact", "lead", "prospect", "sales", "deal",
+      "opportunity", "pipeline", "campaign", "marketing", "conversion",
+      "revenue", "commission", "quota", "territory", "segment", "channel",
+      "source", "referral", "follow", "call", "meeting", "demo"
+    ],
+    "type_patterns": ["text", "date"],
+    "pattern_weights": {
+      "customer": 3,
+      "client": 3,
+      "contact": 2,
+      "lead": 3,
+      "prospect": 2,
+      "sales": 2,
+      "deal": 2,
+      "opportunity": 2,
+      "pipeline": 1,
+      "campaign": 2,
+      "marketing": 1,
+      "conversion": 1,
+      "revenue": 2,
+      "commission": 1,
+      "quota": 1,
+      "territory": 1,
+      "segment": 1,
+      "channel": 1,
+      "source": 1,
+      "referral": 1,
+      "follow": 1,
+      "call": 1,
+      "meeting": 1,
+      "demo": 1
+    },
+    "type_weights": {
+      "text": 0.5,
+      "date": 1
+    },
+    "semantic_guidance": {
+      "customer": "customer_id",
+      "lead": "lead_id",
+      "sales": "sales_amount",
+      "deal": "deal_id",
+      "revenue": "currency",
+      "campaign": "campaign_id"
+    },
+    "validation_constraints": {
+      "customer": ["required", "unique"],
+      "lead": ["required"],
+      "sales": ["non_negative", "currency_format"],
+      "deal": ["required"],
+      "revenue": ["non_negative", "currency_format"]
+    }
+  },
+  
+  "generic": {
+    "description": "General business data, mixed domains, unknown patterns",
+    "field_patterns": [
+      "id", "name", "title", "description", "status", "type", "category",
+      "created", "updated", "modified", "deleted", "active", "enabled",
+      "disabled", "public", "private", "internal", "external"
+    ],
+    "type_patterns": ["text", "number", "date", "boolean"],
+    "pattern_weights": {
+      "id": 1,
+      "name": 1,
+      "title": 1,
+      "description": 0.5,
+      "status": 1,
+      "type": 1,
+      "category": 1,
+      "created": 1,
+      "updated": 1,
+      "modified": 1,
+      "deleted": 1,
+      "active": 1,
+      "enabled": 1,
+      "disabled": 1,
+      "public": 0.5,
+      "private": 0.5,
+      "internal": 0.5,
+      "external": 0.5
+    },
+    "type_weights": {
+      "text": 0.3,
+      "number": 0.3,
+      "date": 0.3,
+      "boolean": 0.3
+    },
+    "semantic_guidance": {
+      "id": "identifier",
+      "name": "text",
+      "title": "text",
+      "status": "status_code",
+      "created": "timestamp",
+      "updated": "timestamp"
+    },
+    "validation_constraints": {
+      "id": ["required", "unique"],
+      "name": ["required"],
+      "status": ["required"],
+      "created": ["required", "timestamp_format"],
+      "updated": ["timestamp_format"]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+2025-12-25 17:22:11,709 - root - ERROR - Config update error: name 'UniversalLLMService' is not defined
+2025-12-25 17:23:13,769 - httpx - INFO - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2025-12-25 17:29:34,369 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+2025-12-25 17:29:34,370 - root - ERROR - Validation error: 'dict' object has no attribute 'strip'
+2025-12-25 17:32:12,523 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+2025-12-25 17:32:12,525 - root - ERROR - Validation error: 'dict' object has no attribute 'strip'
+2025-12-25 17:33:36,497 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+2025-12-25 17:39:21,686 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+2025-12-25 17:40:24,930 - httpx - INFO - HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
